@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Historias de Fútbol 2025 | Pasado y Presente del Deporte Rey</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            color: white;
+            text-align: center;
+            padding: 3rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        header::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('https://images.unsplash.com/photo-1575361204480-aadea25e6e68?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1471&q=80');
+            background-size: cover;
+            background-position: center;
+            opacity: 0.2;
+            z-index: 0;
+        }
+        
+        header h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            position: relative;
+            z-index: 1;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+        
+        header p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+        }
+        
+        .year-badge {
+            background: #e74c3c;
+            color: white;
+            padding: 0.3rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            display: inline-block;
+            margin-top: 0.5rem;
+        }
+        
+        nav {
+            background-color: #e74c3c;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+        
+        nav ul {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            padding: 1rem 0;
+            flex-wrap: wrap;
+        }
+        
+        nav ul li {
+            margin: 0 1.5rem;
+        }
+        
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        nav ul li a:hover {
+            color: #f1c40f;
+            transform: translateY(-2px);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+        
+        section {
+            background: white;
+            border-radius: 10px;
+            padding: 2.5rem;
+            margin-bottom: 2.5rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        section:hover {
+            transform: translateY(-5px);
+        }
+        
+        h2 {
+            color: #2a5298;
+            margin-bottom: 1.5rem;
+            border-bottom: 3px solid #f1c40f;
+            padding-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+        
+        h3 {
+            color: #e74c3c;
+            margin: 1.8rem 0 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        p {
+            margin-bottom: 1.2rem;
+            text-align: justify;
+        }
+        
+        ul {
+            margin-left: 2rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        li {
+            margin-bottom: 0.5rem;
+        }
+        
+        .image-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+            margin: 2.5rem 0;
+        }
+        
+        .image-card {
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            background: white;
+        }
+        
+        .image-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 20px rgba(0, 0, 0, 0.15);
+        }
+        
+        .image-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            display: block;
+        }
+        
+        .image-card .content {
+            padding: 1.2rem;
+        }
+        
+        .image-card h4 {
+            color: #2a5298;
+            margin-bottom: 0.5rem;
+        }
+        
+        .image-card p {
+            font-size: 0.9rem;
+            color: #555;
+            margin-bottom: 0.8rem;
+        }
+        
+        .timeline {
+            position: relative;
+            max-width: 1000px;
+            margin: 2rem auto;
+        }
+        
+        .timeline::after {
+            content: '';
+            position: absolute;
+            width: 6px;
+            background-color: #e74c3c;
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -3px;
+        }
+        
+        .timeline-item {
+            padding: 10px 40px;
+            position: relative;
+            width: 50%;
+            box-sizing: border-box;
+        }
+        
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background-color: white;
+            border: 4px solid #e74c3c;
+            border-radius: 50%;
+            top: 15px;
+            right: -13px;
+            z-index: 1;
+        }
+        
+        .left {
+            left: 0;
+            text-align: right;
+        }
+        
+        .right {
+            left: 50%;
+        }
+        
+        .right::after {
+            left: -13px;
+        }
+        
+        .timeline-content {
+            padding: 1.2rem;
+            background-color: #f9f9f9;
+            border-radius: 8px;
+            border-left: 4px solid #2a5298;
+        }
+        
+        .timeline-content h4 {
+            color: #2a5298;
+            margin-bottom: 0.5rem;
+        }
+        
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+        
+        .news-card {
+            background: #f9f9f9;
+            border-radius: 8px;
+            padding: 1.5rem;
+            border-left: 4px solid #e74c3c;
+        }
+        
+        .news-card h4 {
+            color: #2a5298;
+            margin-bottom: 0.8rem;
+        }
+        
+        .news-card .date {
+            color: #e74c3c;
+            font-size: 0.9rem;
+            margin-bottom: 0.8rem;
+            font-weight: bold;
+        }
+        
+        .highlight {
+            background: linear-gradient(135deg, #f1c40f, #f39c12);
+            color: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin: 1.5rem 0;
+        }
+        
+        .highlight h3 {
+            color: white;
+            margin-top: 0;
+        }
+        
+        .era-section {
+            margin: 2rem 0;
+            padding: 1.5rem;
+            background: #f8f9fa;
+            border-radius: 8px;
+            border-left: 5px solid #2a5298;
+        }
+        
+        .era-title {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+        
+        .era-title h3 {
+            margin: 0;
+            color: #2a5298;
+        }
+        
+        .era-years {
+            background: #e74c3c;
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+        
+        footer {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 2.5rem 0;
+            margin-top: 3rem;
+        }
+        
+        footer p {
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+        
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+        
+        .social-links a {
+            color: white;
+            font-size: 1.5rem;
+            transition: color 0.3s ease;
+        }
+        
+        .social-links a:hover {
+            color: #f1c40f;
+        }
+        
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2.2rem;
+            }
+            
+            nav ul {
+                flex-direction: column;
+                align-items: center;
+                gap: 0.8rem;
+            }
+            
+            .image-grid, .news-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .timeline::after {
+                left: 31px;
+            }
+            
+            .timeline-item {
+                width: 100%;
+                padding-left: 70px;
+                padding-right: 25px;
+            }
+            
+            .timeline-item::after {
+                left: 21px;
+            }
+            
+            .left, .right {
+                left: 0;
+                text-align: left;
+            }
+        }
+        
+        .back-to-top {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #e74c3c;
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            font-size: 1.5rem;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+            z-index: 99;
+        }
+        
+        .back-to-top:hover {
+            background: #2a5298;
+            transform: translateY(-5px);
+        }
+
+        .competition-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+        }
+        
+        .competition-table th, .competition-table td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        .competition-table th {
+            background-color: #2a5298;
+            color: white;
+        }
+        
+        .competition-table tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+        
+        .competition-table tr:hover {
+            background-color: #f1f1f1;
+        }
+        
+        .player-spotlight {
+            display: flex;
+            gap: 2rem;
+            margin: 2rem 0;
+            align-items: center;
+        }
+        
+        .player-spotlight img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+        
+        .player-info {
+            flex: 1;
+        }
+        
+        .historical-fact {
+            background: #e8f4f8;
+            border-left: 4px solid #3498db;
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+        
+        @media (max-width: 768px) {
+            .player-spotlight {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1><i class="fas fa-futbol"></i> Historias de Fútbol</h1>
+        <p>Uniendo el pasado glorioso con el presente emocionante del deporte rey</p>
+        <div class="year-badge">Actualizado a 2025</div>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="#historia"><i class="fas fa-history"></i> Historia</a></li>
+            <li><a href="#actualidad"><i class="fas fa-newspaper"></i> Actualidad 2025</a></li>
+            <li><a href="#leyendas"><i class="fas fa-crown"></i> Leyendas</a></li>
+            <li><a href="#competiciones"><i class="fas fa-trophy"></i> Competiciones</a></li>
+            <li><a href="#selecciones"><i class="fas fa-flag"></i> Selecciones</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <section id="historia">
+            <h2><i class="fas fa-history"></i> Historia del Fútbol</h2>
+            
+            <div class="historical-fact">
+                <h4><i class="fas fa-lightbulb"></i> ¿Sabías que?</h4>
+                <p>El fútbol moderno nació en Inglaterra en 1863 cuando se fundó la Football Association, pero juegos similares existían en China hace más de 2,000 años con el Cuju.</p>
+            </div>
+            
+            <h3><i class="fas fa-road"></i> Evolución Histórica</h3>
+            
+            <div class="timeline">
+                <div class="timeline-item left">
+                    <div class="timeline-content">
+                        <h4>Siglo II a.C. - Cuju en China</h4>
+                        <p>Juego militar chino que consistía en patear una pelota a través de una pequeña abertura. Considerado el precursor más antiguo del fútbol.</p>
+                    </div>
+                </div>
+                <div class="timeline-item right">
+                    <div class="timeline-content">
+                        <h4>Edad Media - Fútbol Medieval</h4>
+                        <p>En Europa se practicaban juegos de pelota violentos entre pueblos rivales, con pocas reglas y muchos participantes.</p>
+                    </div>
+                </div>
+                <div class="timeline-item left">
+                    <div class="timeline-content">
+                        <h4>1848 - Reglas de Cambridge</h4>
+                        <p>Primer intento de unificar las reglas del fútbol en la Universidad de Cambridge, sentando las bases del juego moderno.</p>
+                    </div>
+                </div>
+                <div class="timeline-item right">
+                    <div class="timeline-content">
+                        <h4>1863 - Fundación de la FA</h4>
+                        <p>Se funda la Football Association en Inglaterra, estableciendo las reglas modernas y separando el fútbol del rugby.</p>
+                    </div>
+                </div>
+                <div class="timeline-item left">
+                    <div class="timeline-content">
+                        <h4>1904 - Nacimiento de la FIFA</h4>
+                        <p>Fundación de la Fédération Internationale de Football Association en París para organizar el fútbol a nivel mundial.</p>
+                    </div>
+                </div>
+                <div class="timeline-item right">
+                    <div class="timeline-content">
+                        <h4>1930 - Primer Mundial</h4>
+                        <p>Uruguay organiza y gana la primera Copa Mundial de la FIFA, derrotando a Argentina 4-2 en la final.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="era-section">
+                <div class="era-title">
+                    <h3><i class="fas fa-chess-king"></i> Era Dorada del Fútbol (1950-1970)</h3>
+                    <div class="era-years">1950-1970</div>
+                </div>
+                <p>Período marcado por el dominio de selecciones sudamericanas y el surgimiento de estrellas globales. Brasil revoluciona el fútbol con su "jogo bonito" liderado por Pelé, mientras que en Europa se consolida el fútbol moderno con la creación de competiciones continentales.</p>
+                <ul>
+                    <li>Brasil gana 3 Copas del Mundo (1958, 1962, 1970)</li>
+                    <li>Nacimiento de la Copa de Europa (actual Champions League) en 1955</li>
+                    <li>Surgen leyendas como Pelé, Di Stéfano, Puskás y Eusebio</li>
+                    <li>La "Naranja Mecánica" holandesa revoluciona las tácticas</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="actualidad">
+            <h2><i class="fas fa-newspaper"></i> Actualidad del Fútbol 2025</h2>
+            
+            <div class="highlight">
+                <h3><i class="fas fa-star"></i> Noticia Destacada</h3>
+                <p>La Copa Mundial de Clubes de la FIFA 2025 se celebrará en Estados Unidos con un formato expandido a 32 equipos, marcando un hito histórico en la competición. Este nuevo formato incluirá a campeones de todas las confederaciones y promete revolucionar el fútbol de clubes a nivel global.</p>
+            </div>
+            
+            <h3><i class="fas fa-bullhorn"></i> Últimas Noticias 2024-2025</h3>
+            
+            <div class="news-grid">
+                <div class="news-card">
+                    <div class="date">Enero 2025</div>
+                    <h4>Nuevo Formato de Champions League</h4>
+                    <p>La UEFA implementa el nuevo formato de la Champions League con una fase de liga que reemplaza a la fase de grupos tradicional. Ahora 36 equipos competirán en una liga única, con cada club jugando contra 10 rivales diferentes.</p>
+                </div>
+                
+                <div class="news-card">
+                    <div class="date">Febrero 2025</div>
+                    <h4>Mbappé Rompe Récord de Goles</h4>
+                    <p>Kylian Mbappé supera el récord de goles en la Ligue 1, estableciendo una nueva marca histórica en el fútbol francés. El delantero del Paris Saint-Germain alcanzó los 250 goles en la competición.</p>
+                </div>
+                
+                <div class="news-card">
+                    <div class="date">Marzo 2025</div>
+                    <h4>Tecnología Semi-Automatizada en Ligas</h4>
+                    <p>Las principales ligas europeas implementan la tecnología semi-automatizada del fuera de juego para mayor precisión en las decisiones arbitrales. El sistema reduce el tiempo de revisión de 70 a 25 segundos promedio.</p>
+                </div>
+            </div>
+            
+            <h3><i class="fas fa-chart-line"></i> Tendencias 2025</h3>
+            <ul>
+                <li><strong>VAR Avanzado:</strong> Implementación de inteligencia artificial en el VAR para decisiones más rápidas y precisas</li>
+                <li><strong>Fútbol Femenino:</strong> Récords de audiencia en la Women's Champions League y ligas profesionales</li>
+                <li><strong>Sostenibilidad:</strong> Estadios ecológicos con energía renovable y políticas de cero plásticos</li>
+                <li><strong>Academias Globales:</strong> Clubes europeos expanden sus academias a Asia y América</li>
+                <li><strong>Streaming:</strong> Plataformas digitales compiten por derechos de transmisión exclusivos</li>
+            </ul>
+        </section>
+
+        <section id="leyendas">
+            <h2><i class="fas fa-crown"></i> Leyendas del Fútbol</h2>
+            
+            <div class="era-section">
+                <div class="era-title">
+                    <h3><i class="fas fa-medal"></i> Leyendas Históricas</h3>
+                    <div class="era-years">1950-2000</div>
+                </div>
+                
+                <div class="player-spotlight">
+                    <img src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1374&q=80" alt="Pelé">
+                    <div class="player-info">
+                        <h4>Pelé - El Rey del Fútbol</h4>
+                        <p><strong>Período activo:</strong> 1956-1977</p>
+                        <p><strong>Logros:</strong> 3 Copas del Mundo (único jugador), 1,281 goles oficiales, Jugador del Siglo FIFA</p>
+                        <p>Considerado por muchos como el mejor futbolista de todos los tiempos. Revolucionó el fútbol con su técnica, visión de juego y capacidad goleadora. Marcó su primer gol profesional a los 15 años y ganó su primer Mundial a los 17.</p>
+                    </div>
+                </div>
+                
+                <div class="player-spotlight">
+                    <img src="https://images.unsplash.com/photo-1596461404969-9ae70f2830c1?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Diego Maradona">
+                    <div class="player-info">
+                        <h4>Diego Maradona - El Pibe de Oro</h4>
+                        <p><strong>Período activo:</strong> 1976-1997</p>
+                        <p><strong>Logros:</strong> Copa del Mundo 1986, 2 Serie A con Napoli, Mejor Jugador del Siglo (votación popular FIFA)</p>
+                        <p>Famoso por su "Mano de Dios" y el "Gol del Siglo" en el Mundial de 1986. Lideró al Napoli a sus primeros títulos en Italia y se convirtió en ícono cultural argentino.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="era-section">
+                <div class="era-title">
+                    <h3><i class="fas fa-rocket"></i> Leyendas Modernas</h3>
+                    <div class="era-years">2000-2020</div>
+                </div>
+                
+                <div class="player-spotlight">
+                    <img src="https://images.unsplash.com/photo-1616628188857-06a60a214d37?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1372&q=80" alt="Lionel Messi">
+                    <div class="player-info">
+                        <h4>Lionel Messi - La Pulga</h4>
+                        <p><strong>Período activo:</strong> 2003-2023</p>
+                        <p><strong>Logros:</strong> 7 Balones de Oro, Copa del Mundo 2022, 4 Champions League, 10 Ligas españolas</p>
+                        <p>Considerado uno de los mejores de la historia por su técnica excepcional, visión de juego y capacidad goleadora. Jugó la mayor parte de su carrera en el Barcelona antes de retirarse en el Inter Miami.</p>
+                    </div>
+                </div>
+                
+                <div class="player-spotlight">
+                    <img src="https://images.unsplash.com/photo-1616628188516-060d5ad905a3?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1374&q=80" alt="Cristiano Ronaldo">
+                    <div class="player-info">
+                        <h4>Cristiano Ronaldo - CR7</h4>
+                        <p><strong>Período activo:</strong> 2002-2023</p>
+                        <p><strong>Logros:</strong> 5 Balones de Oro, 5 Champions League, Eurocopa 2016, Máximo goleador histórico selecciones</p>
+                        <p>Destacó por su ética de trabajo, capacidad atlética y eficacia goleadora. Jugó en Manchester United, Real Madrid, Juventus y Al-Nassr antes de retirarse.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="competiciones">
+            <h2><i class="fas fa-trophy"></i> Competiciones: Pasado y Presente</h2>
+            
+            <h3><i class="fas fa-globe-americas"></i> Evolución de la Copa del Mundo</h3>
+            
+            <table class="competition-table">
+                <thead>
+                    <tr>
+                        <th>Año</th>
+                        <th>Sede</th>
+                        <th>Campeón</th>
+                        <th>Datos Históricos</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>1930</td>
+                        <td>Uruguay</td>
+                        <td>Uruguay</td>
+                        <td>Primera edición, 13 equipos participantes</td>
+                    </tr>
+                    <tr>
+                        <td>1958</td>
+                        <td>Suecia</td>
+                        <td>Brasil</td>
+                        <td>Debut de Pelé (17 años)</td>
+                    </tr>
+                    <tr>
+                        <td>1970</td>
+                        <td>México</td>
+                        <td>Brasil</td>
+                        <td>Primer Mundial en televisión a color</td>
+                    </tr>
+                    <tr>
+                        <td>1986</td>
+                        <td>México</td>
+                        <td>Argentina</td>
+                        <td>Mundial de Maradona y su "Mano de Dios"</td>
+                    </tr>
+                    <tr>
+                        <td>2022</td>
+                        <td>Catar</td>
+                        <td>Argentina</td>
+                        <td>Primer Mundial en invierno, despedida de Messi</td>
+                    </tr>
+                    <tr>
+                        <td>2026</td>
+                        <td>EE.UU./Can/Mex</td>
+                        <td>Por definir</td>
+                        <td>Primer Mundial de 48 equipos</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3><i class="fas fa-club"></i> Champions League: De 1955 a 2025</h3>
+            
+            <div class="historical-fact">
+                <h4><i class="fas fa-lightbulb"></i> Dato Histórico</h4>
+                <p>La Copa de Europa (actual Champions League) fue creada en 1955 por iniciativa del periódico francés L'Equipe. El Real Madrid ganó las primeras 5 ediciones consecutivas.</p>
+            </div>
+            
+            <table class="competition-table">
+                <thead>
+                    <tr>
+                        <th>Época</th>
+                        <th>Formato</th>
+                        <th>Dominadores</th>
+                        <th>Cambios Importantes</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>1955-1992</td>
+                        <td>Copa de Europa<br>(Eliminatorias)</td>
+                        <td>Real Madrid, AC Milan, Liverpool</td>
+                        <td>Solo campeones de liga</td>
+                    </tr>
+                    <tr>
+                        <td>1992-2024</td>
+                        <td>Champions League<br>(Fase de grupos)</td>
+                        <td>Real Madrid, Barcelona, Bayern</td>
+                        <td>Múltiples equipos por liga</td>
+                    </tr>
+                    <tr>
+                        <td>2024-</td>
+                        <td>Nuevo Formato<br>(Fase de liga)</td>
+                        <td>Por definir</td>
+                        <td>36 equipos, fase de liga</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section id="selecciones">
+            <h2><i class="fas fa-flag"></i> Selecciones: Tradición y Actualidad</h2>
+            
+            <h3><i class="fas fa-trophy"></i> Campeones Mundiales Históricos</h3>
+            
+            <div class="image-grid">
+                <div class="image-card">
+                    <img src="https://images.unsplash.com/photo-1591154669695-5f2db9a92277?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1438&q=80" alt="Brasil">
+                    <div class="content">
+                        <h4>Brasil - 5 Títulos</h4>
+                        <p>Único pentacampeón mundial (1958, 1962, 1970, 1994, 2002). Cuna del "jogo bonito" y de leyendas como Pelé, Zico, Ronaldo y Ronaldinho.</p>
+                    </div>
+                </div>
+                <div class="image-card">
+                    <img src="https://images.unsplash.com/photo-1621525144606-42ac415a5e6a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Alemania">
+                    <div class="content">
+                        <h4>Alemania - 4 Títulos</h4>
+                        <p>Campeona en 1954, 1974, 1990 y 2014. Sinónimo de eficiencia, disciplina y poderío futbolístico. Ganó como RFA y Alemania unificada.</p>
+                    </div>
+                </div>
+                <div class="image-card">
+                    <img src="https://images.unsplash.com/photo-1612271876587-265ae1e5a35e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1374&q=80" alt="Italia">
+                    <div class="content">
+                        <h4>Italia - 4 Títulos</h4>
+                        <p>Campeona en 1934, 1938, 1982 y 2006. Maestra de la defensa "catenaccio" y del juego táctico. Actualmente en reconstrucción.</p>
+                    </div>
+                </div>
+                <div class="image-card">
+                    <img src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1374&q=80" alt="Argentina">
+                    <div class="content">
+                        <h4>Argentina - 3 Títulos</h4>
+                        <p>Campeona en 1978, 1986 y 2022. Tierra de Maradona y Messi, con una pasión desbordada por el fútbol y un estilo ofensivo característico.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <h3><i class="fas fa-chart-line"></i> Ranking FIFA Actual 2025</h3>
+            
+            <table class="competition-table">
+                <thead>
+                    <tr>
+                        <th>Posición</th>
+                        <th>Selección</th>
+                        <th>Puntos</th>
+                        <th>Tendencia</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>1</td>
+                        <td>Argentina</td>
+                        <td>1850</td>
+                        <td>→</td>
+                    </tr>
+                    <tr>
+                        <td>2</td>
+                        <td>Francia</td>
+                        <td>1820</td>
+                        <td>→</td>
+                    </tr>
+                    <tr>
+                        <td>3</td>
+                        <td>Brasil</td>
+                        <td>1795</td>
+                        <td>↑1</td>
+                    </tr>
+                    <tr>
+                        <td>4</td>
+                        <td>Inglaterra</td>
+                        <td>1775</td>
+                        <td>↓1</td>
+                    </tr>
+                    <tr>
+                        <td>5</td>
+                        <td>Bélgica</td>
+                        <td>1750</td>
+                        <td>→</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 Historias de Fútbol | Conectando el pasado glorioso con el presente emocionante</p>
+        <p>Desde los orígenes del Cuju chino hasta la tecnología del VAR en 2025</p>
+        <div class="social-links">
+            <a href="#"><i class="fab fa-facebook"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-youtube"></i></a>
+        </div>
+    </footer>
+
+    <a href="#" class="back-to-top"><i class="fas fa-arrow-up"></i></a>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                window.scrollTo({
+                    top: targetElement.offsetTop - 80,
+                    behavior: 'smooth'
+                });
+            });
+        });
+        
+        // Back to top button
+        const backToTopButton = document.querySelector('.back-to-top');
+        
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                backToTopButton.style.display = 'flex';
+            } else {
+                backToTopButton.style.display = 'none';
+            }
+        });
+        
+        backToTopButton.addEventListener('click', (e) => {
+            e.preventDefault();
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+    </script>
+</body>
+</html>
